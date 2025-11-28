@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Environment Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>🌦 Smart IoT Environment Monitoring Dashboard</h1>
+
+<div class="container">
+    <div class="card">Temperature: <span id="temp"></span> °C</div>
+    <div class="card">Humidity: <span id="hum"></span> %</div>
+    <div class="card">Distance: <span id="dist"></span> cm</div>
+    <div class="card">Sound: <span id="sound"></span></div>
+    <div class="card">Rain Detected: <span id="rain"></span></div>
+</div>
+
+<script>
+async function fetchData() {
+  const response = await fetch("/sensor_data.json");
+  const lines = (await response.text()).trim().split("\n");
+  const latest = JSON.parse(lines.pop());
+
+  document.getElementById("temp").innerHTML = latest.temperature;
+  document.getElementById("hum").innerHTML = latest.humidity;
+  document.getElementById("dist").innerHTML = latest.distance;
+  document.getElementById("sound").innerHTML = latest.soundLevel;
+  document.getElementById("rain").innerHTML = latest.rainDetected;
+}
+
+setInterval(fetchData, 2000);
+</script>
+
+</body>
+</html>
